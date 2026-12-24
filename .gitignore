@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+build/
+*.iml
+local.properties
+# modelos do jogo e o APK analisado não devem ser publicados
+/models/
+/apk zm/

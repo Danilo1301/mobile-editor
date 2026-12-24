@@ -1,0 +1,23 @@
+// Java puro, sem Android: leitura e edição de DFF/TXD.
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// ./gradlew :core:selfTest   (usa a pasta models/ na raiz do projeto)
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Testa leitura, edição e gravação com os modelos da pasta models/.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.m3de.core.SelfTest'
+    args rootProject.file('models').absolutePath
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+}
